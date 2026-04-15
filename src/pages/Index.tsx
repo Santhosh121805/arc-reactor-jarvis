@@ -1,3 +1,4 @@
+import cyberpunkBg from "@/assets/cyberpunk-bg.jpg";
 import HolographicCore from "@/components/HolographicCore";
 import UserInputPanel from "@/components/UserInputPanel";
 import JarvisAnalysisPanel from "@/components/JarvisAnalysisPanel";
@@ -7,7 +8,12 @@ import StatusBar from "@/components/StatusBar";
 
 const Index = () => {
   return (
-    <div className="relative min-h-screen bg-background overflow-hidden flex flex-col">
+    <div className="relative min-h-screen overflow-hidden flex flex-col">
+      {/* Background image */}
+      <div className="fixed inset-0 z-0">
+        <img src={cyberpunkBg} alt="" className="w-full h-full object-cover opacity-30" width={1920} height={1080} />
+        <div className="absolute inset-0 bg-background/70" />
+      </div>
       <BackgroundEffects />
       
       {/* Top status bar */}
