@@ -1,16 +1,52 @@
-// Update this page (the content is just a fallback if you fail to update the page)
+import cyberpunkBg from "@/assets/cyberpunk-bg.jpg";
+import HolographicCore from "@/components/HolographicCore";
+import UserInputPanel from "@/components/UserInputPanel";
+import JarvisAnalysisPanel from "@/components/JarvisAnalysisPanel";
+import AudioWaveform from "@/components/AudioWaveform";
+import BackgroundEffects from "@/components/BackgroundEffects";
+import StatusBar from "@/components/StatusBar";
 
-// IMPORTANT: Fully REPLACE this with your own code
-const PlaceholderIndex = () => {
-  // PLACEHOLDER: Replace this entire return statement with the user's app.
-  // The inline background color is intentionally not part of the design system.
+const Index = () => {
   return (
-    <div className="flex min-h-screen items-center justify-center" style={{ backgroundColor: '#fcfbf8' }}>
-      <img data-lovable-blank-page-placeholder="REMOVE_THIS" src="/placeholder.svg" alt="Your app will live here!" />
+    <div className="relative min-h-screen overflow-hidden flex flex-col">
+      {/* Background image */}
+      <div className="fixed inset-0 z-0">
+        <img src={cyberpunkBg} alt="" className="w-full h-full object-cover opacity-30" width={1920} height={1080} />
+        <div className="absolute inset-0 bg-background/70" />
+      </div>
+      <BackgroundEffects />
+      
+      {/* Top status bar */}
+      <div className="relative z-10 pt-4 pb-2">
+        <StatusBar />
+      </div>
+
+      {/* Main content */}
+      <div className="relative z-10 flex-1 flex items-center justify-center px-4">
+        <div className="flex items-center gap-8 max-w-6xl w-full">
+          {/* Left panel */}
+          <div className="flex-shrink-0">
+            <UserInputPanel />
+          </div>
+
+          {/* Center core */}
+          <div className="flex-1 flex justify-center">
+            <HolographicCore />
+          </div>
+
+          {/* Right panel */}
+          <div className="flex-shrink-0">
+            <JarvisAnalysisPanel />
+          </div>
+        </div>
+      </div>
+
+      {/* Bottom waveform */}
+      <div className="relative z-10 pb-6 flex justify-center px-4">
+        <AudioWaveform />
+      </div>
     </div>
   );
 };
-
-const Index = PlaceholderIndex;
 
 export default Index;
