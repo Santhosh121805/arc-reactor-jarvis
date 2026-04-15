@@ -47,6 +47,17 @@ export default {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
         },
+        cyan: {
+          DEFAULT: "hsl(var(--cyan-glow))",
+          glow: "hsl(var(--cyan-glow))",
+        },
+        magenta: {
+          DEFAULT: "hsl(var(--magenta-glow))",
+          glow: "hsl(var(--magenta-glow))",
+        },
+        "hot-pink": "hsl(var(--pink-hot))",
+        amber: "hsl(var(--amber-warn))",
+        "deep-space": "hsl(var(--deep-space))",
         sidebar: {
           DEFAULT: "hsl(var(--sidebar-background))",
           foreground: "hsl(var(--sidebar-foreground))",
