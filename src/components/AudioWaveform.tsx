@@ -13,15 +13,15 @@ const AudioWaveform = () => {
       <div className="flex items-center justify-between mb-2">
         <div className="flex items-center gap-2">
           <div className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />
-          <span className="font-display text-[10px] tracking-[0.3em] text-primary text-glow-cyan">
+          <span className="font-display text-sm tracking-[0.3em] text-primary text-glow-cyan">
             AUDIO SPECTRUM
           </span>
         </div>
         <div className="flex items-center gap-3">
-          <span className="text-[9px] font-mono-jarvis text-muted-foreground">48.0 kHz</span>
-          <span className="text-[9px] font-mono-jarvis text-muted-foreground">16-bit</span>
+          <span className="text-xs font-mono-jarvis text-muted-foreground">48.0 kHz</span>
+          <span className="text-xs font-mono-jarvis text-muted-foreground">16-bit</span>
           <motion.span
-            className="text-[9px] font-mono-jarvis text-primary"
+            className="text-xs font-mono-jarvis text-primary"
             animate={{ opacity: [0.4, 1, 0.4] }}
             transition={{ duration: 1, repeat: Infinity }}
           >

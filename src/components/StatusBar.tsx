@@ -15,10 +15,10 @@ const StatusBar = () => {
           animate={{ boxShadow: ['0 0 8px hsl(186 100% 50% / 0.5)', '0 0 20px hsl(186 100% 50% / 0.8)', '0 0 8px hsl(186 100% 50% / 0.5)'] }}
           transition={{ duration: 2, repeat: Infinity }}
         />
-        <span className="font-display text-sm tracking-[0.4em] text-primary text-glow-cyan">
+        <span className="font-display text-lg tracking-[0.4em] text-primary text-glow-cyan">
           J.A.R.V.I.S. v0.1
         </span>
-        <span className="text-[10px] font-mono-jarvis text-muted-foreground opacity-50">
+        <span className="text-sm font-mono-jarvis text-muted-foreground opacity-50">
           — VoiceDev Edition
         </span>
       </div>
@@ -32,8 +32,8 @@ const StatusBar = () => {
         ].map((item) => (
           <div key={item.label} className="flex items-center gap-1.5">
             <div className={`w-1 h-1 rounded-full bg-${item.color}`} />
-            <span className="text-[9px] font-mono-jarvis text-muted-foreground">{item.label}</span>
-            <span className={`text-[9px] font-mono-jarvis text-${item.color}`}>{item.status}</span>
+            <span className="text-xs font-mono-jarvis text-muted-foreground">{item.label}</span>
+            <span className={`text-xs font-mono-jarvis text-${item.color}`}>{item.status}</span>
           </div>
         ))}
 
@@ -42,7 +42,7 @@ const StatusBar = () => {
           animate={{ opacity: [0.5, 1, 0.5] }}
           transition={{ duration: 2, repeat: Infinity }}
         >
-          <span className="text-[9px] font-mono-jarvis text-secondary">
+          <span className="text-xs font-mono-jarvis text-secondary">
             Scanning Codebase...
           </span>
           <motion.div
