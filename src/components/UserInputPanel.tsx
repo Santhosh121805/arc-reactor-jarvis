@@ -60,7 +60,7 @@ const UserInputPanel = () => {
       {/* Header */}
       <div className="flex items-center gap-2 mb-3">
         <div className="w-2 h-2 rounded-full bg-primary animate-pulse" />
-        <span className="font-display text-xs tracking-[0.3em] text-primary text-glow-cyan">
+        <span className="font-display text-base tracking-[0.3em] text-primary text-glow-cyan">
           USER INPUT
         </span>
       </div>
@@ -68,13 +68,13 @@ const UserInputPanel = () => {
       {/* Status */}
       <div className="flex items-center gap-2 mb-3 text-muted-foreground">
         <motion.span
-          className="text-[10px] font-mono-jarvis"
+          className="text-sm font-mono-jarvis"
           animate={{ opacity: [0.5, 1, 0.5] }}
           transition={{ duration: 2, repeat: Infinity }}
         >
           ● LISTENING...
         </motion.span>
-        <span className="text-[10px] font-mono-jarvis opacity-40">| CH-01 ACTIVE</span>
+        <span className="text-sm font-mono-jarvis opacity-40">| CH-01 ACTIVE</span>
       </div>
 
       {/* Transcript */}
@@ -82,7 +82,7 @@ const UserInputPanel = () => {
         {transcriptLines.slice(0, visibleLines).map((line, i) => (
           <motion.div
             key={i}
-            className="text-[11px] font-mono-jarvis"
+            className="text-sm font-mono-jarvis"
             initial={{ opacity: 0, x: -10 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.3 }}
@@ -97,7 +97,7 @@ const UserInputPanel = () => {
 
       {/* Waveform */}
       <div className="border-t border-border/30 pt-2 mt-2">
-        <span className="text-[9px] font-display tracking-widest text-muted-foreground">WAVEFORM</span>
+        <span className="text-xs font-display tracking-widest text-muted-foreground">WAVEFORM</span>
         <Waveform />
       </div>
     </motion.div>

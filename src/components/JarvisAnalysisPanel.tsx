@@ -47,7 +47,7 @@ const JarvisAnalysisPanel = () => {
       else if (line.includes("「")) className = "text-secondary opacity-80";
 
       return (
-        <div key={i} className={`${className} text-[11px] font-mono-jarvis`}>
+        <div key={i} className={`${className} text-sm font-mono-jarvis`}>
           {line || "\u00A0"}
         </div>
       );
@@ -64,7 +64,7 @@ const JarvisAnalysisPanel = () => {
       {/* Header */}
       <div className="flex items-center gap-2 mb-3">
         <div className="w-2 h-2 rounded-full bg-secondary animate-pulse" />
-        <span className="font-display text-xs tracking-[0.3em] text-secondary text-glow-magenta">
+        <span className="font-display text-base tracking-[0.3em] text-secondary text-glow-magenta">
           JARVIS ANALYSIS
         </span>
       </div>
@@ -72,13 +72,13 @@ const JarvisAnalysisPanel = () => {
       {/* Status */}
       <div className="flex items-center gap-2 mb-3">
         <motion.span
-          className="text-[10px] font-mono-jarvis text-secondary"
+          className="text-sm font-mono-jarvis text-secondary"
           animate={{ opacity: [0.5, 1, 0.5] }}
           transition={{ duration: 1.5, repeat: Infinity }}
         >
           ● PROCESSING...
         </motion.span>
-        <span className="text-[10px] font-mono-jarvis text-muted-foreground opacity-40">
+        <span className="text-sm font-mono-jarvis text-muted-foreground opacity-40">
           | NEURAL-NET v4.2
         </span>
       </div>
@@ -91,7 +91,7 @@ const JarvisAnalysisPanel = () => {
 
       {/* Scan progress */}
       <div className="mt-3">
-        <div className="flex justify-between text-[9px] font-display tracking-widest text-muted-foreground mb-1">
+        <div className="flex justify-between text-xs font-display tracking-widest text-muted-foreground mb-1">
           <span>SCAN PROGRESS</span>
           <span>{Math.min(100, Math.round((charIndex / analysisText.length) * 100))}%</span>
         </div>
