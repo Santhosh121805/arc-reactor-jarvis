@@ -2,6 +2,7 @@ import cyberpunkBg from "@/assets/cyberpunk-bg.jpg";
 import HolographicCore from "@/components/HolographicCore";
 import UserInputPanel from "@/components/UserInputPanel";
 import JarvisAnalysisPanel from "@/components/JarvisAnalysisPanel";
+import VoiceCallPanel from "@/components/VoiceCallPanel";
 import AudioWaveform from "@/components/AudioWaveform";
 import BackgroundEffects from "@/components/BackgroundEffects";
 import StatusBar from "@/components/StatusBar";
@@ -23,8 +24,8 @@ const Index = () => {
 
       {/* Main content */}
       <div className="relative z-10 flex-1 flex items-center justify-center px-4">
-        <div className="flex items-center gap-8 max-w-6xl w-full">
-          {/* Left panel */}
+        <div className="flex items-center gap-8 max-w-7xl w-full">
+          {/* Left panel - User Input */}
           <div className="flex-shrink-0">
             <UserInputPanel />
           </div>
@@ -34,9 +35,10 @@ const Index = () => {
             <HolographicCore />
           </div>
 
-          {/* Right panel */}
-          <div className="flex-shrink-0">
+          {/* Right panels - Analysis + Voice */}
+          <div className="flex flex-col gap-4 flex-shrink-0">
             <JarvisAnalysisPanel />
+            <VoiceCallPanel />
           </div>
         </div>
       </div>

@@ -1,41 +1,37 @@
 import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
-
-const analysisText = `Scanning codebase structure...
-Found 47 components across 12 modules.
-Dependency graph: ✓ No circular refs.
-Bundle analysis: 342KB gzipped.
-
-// Recommended optimization:
-const LazyModule = React.lazy(
-  () => import('./HeavyComponent')
-);
-
-Performance score: 94/100
-Memory footprint: 12.4MB heap
-Render cycles optimized: 23 → 8
-
-「解析完了 — 最適化提案あり」`;
+import { useSession } from "@/hooks/useSession";
+import { useChat } from "@/hooks/useChat";
 
 const JarvisAnalysisPanel = () => {
-  const [displayedText, setDisplayedText] = useState("");
+  const { sessionId } = useSession();
+  const { messages, isLoading } = useChat(sessionId);
+  const [displayedResponse, setDisplayedResponse] = useState("");
   const [charIndex, setCharIndex] = useState(0);
 
+  // Get the latest assistant message
+  const latestResponse = messages
+    .filter((msg) => msg.role === "assistant")
+    .slice(-1)[0];
+
+  const currentText = latestResponse?.content || "";
+
+  // Typewriter effect for assistant responses
   useEffect(() => {
-    if (charIndex < analysisText.length) {
+    if (!currentText) {
+      setDisplayedResponse("");
+      setCharIndex(0);
+      return;
+    }
+
+    if (charIndex < currentText.length) {
       const timer = setTimeout(() => {
-        setDisplayedText(analysisText.slice(0, charIndex + 1));
+        setDisplayedResponse(currentText.slice(0, charIndex + 1));
         setCharIndex(charIndex + 1);
-      }, 25);
-      return () => clearTimeout(timer);
-    } else {
-      const timer = setTimeout(() => {
-        setCharIndex(0);
-        setDisplayedText("");
-      }, 4000);
+      }, 15);
       return () => clearTimeout(timer);
     }
-  }, [charIndex]);
+  }, [charIndex, currentText]);
 
   const renderHighlighted = (text: string) => {
     return text.split("\n").map((line, i) => {
@@ -45,14 +41,17 @@ const JarvisAnalysisPanel = () => {
       else if (line.includes("const") || line.includes("import")) className = "text-secondary";
       else if (line.includes("score") || line.includes("optimized")) className = "text-primary";
       else if (line.includes("「")) className = "text-secondary opacity-80";
+      else if (line.trim().length > 0) className = "text-cyan-400";
 
       return (
-        <div key={i} className={`${className} text-sm font-mono-jarvis`}>
+        <div key={i} className={`${className} text-sm font-mono-jarvis break-words`}>
           {line || "\u00A0"}
         </div>
       );
     });
   };
+
+  const progress = currentText.length > 0 ? Math.min(100, ((charIndex + 1) / currentText.length) * 100) : 0;
 
   return (
     <motion.div
@@ -63,7 +62,11 @@ const JarvisAnalysisPanel = () => {
     >
       {/* Header */}
       <div className="flex items-center gap-2 mb-3">
-        <div className="w-2 h-2 rounded-full bg-secondary animate-pulse" />
+        <motion.div
+          className="w-2 h-2 rounded-full bg-secondary"
+          animate={{ opacity: isLoading ? [0.5, 1] : 1 }}
+          transition={{ duration: 0.8, repeat: Infinity }}
+        />
         <span className="font-display text-base tracking-[0.3em] text-secondary text-glow-magenta">
           JARVIS ANALYSIS
         </span>
@@ -73,33 +76,70 @@ const JarvisAnalysisPanel = () => {
       <div className="flex items-center gap-2 mb-3">
         <motion.span
           className="text-sm font-mono-jarvis text-secondary"
-          animate={{ opacity: [0.5, 1, 0.5] }}
+          animate={{ opacity: isLoading ? [0.5, 1, 0.5] : 1 }}
           transition={{ duration: 1.5, repeat: Infinity }}
         >
-          ● PROCESSING...
+          {isLoading ? "● PROCESSING..." : "✓ READY"}
         </motion.span>
         <span className="text-sm font-mono-jarvis text-muted-foreground opacity-40">
           | NEURAL-NET v4.2
         </span>
       </div>
 
-      {/* Code output */}
-      <div className="bg-background/50 rounded p-3 h-48 overflow-hidden border border-secondary/10">
-        {renderHighlighted(displayedText)}
-        <span className="inline-block w-2 h-3 bg-secondary animate-type-cursor" />
+      {/* Response output */}
+      <div className="bg-background/50 rounded p-3 h-48 overflow-y-auto border border-secondary/10">
+        {displayedResponse ? (
+          <>
+            {renderHighlighted(displayedResponse)}
+            {isLoading && (
+              <motion.span
+                className="inline-block w-2 h-3 bg-secondary animate-type-cursor ml-1"
+                animate={{ opacity: [1, 0] }}
+                transition={{ duration: 0.5, repeat: Infinity }}
+              />
+            )}
+          </>
+        ) : (
+          <div className="text-muted-foreground text-sm italic opacity-50">
+            {isLoading ? "Analyzing..." : "Send a message to start"}
+          </div>
+        )}
+
+        {/* Relevant Code Display */}
+        {latestResponse?.relevantCode && latestResponse.relevantCode.length > 0 && (
+          <div className="mt-3 pt-3 border-t border-secondary/10">
+            <div className="text-xs font-display text-secondary opacity-70 mb-2">RELEVANT CODE:</div>
+            {latestResponse.relevantCode.slice(0, 2).map((code, i) => (
+              <div
+                key={i}
+                className="text-xs font-mono-jarvis bg-background/30 p-2 rounded mb-1 text-cyan-300 overflow-hidden line-clamp-2"
+              >
+                {code.substring(0, 100)}...
+              </div>
+            ))}
+          </div>
+        )}
+
+        {/* Emotion Display */}
+        {latestResponse?.emotion && (
+          <div className="mt-2 text-xs font-mono-jarvis text-secondary opacity-60">
+            Emotion: {latestResponse.emotion}
+          </div>
+        )}
       </div>
 
       {/* Scan progress */}
       <div className="mt-3">
         <div className="flex justify-between text-xs font-display tracking-widest text-muted-foreground mb-1">
-          <span>SCAN PROGRESS</span>
-          <span>{Math.min(100, Math.round((charIndex / analysisText.length) * 100))}%</span>
+          <span>ANALYSIS PROGRESS</span>
+          <span>{Math.round(progress)}%</span>
         </div>
         <div className="h-1 bg-muted rounded-full overflow-hidden">
           <motion.div
             className="h-full rounded-full"
             style={{ background: "linear-gradient(90deg, hsl(312 100% 50%), hsl(186 100% 50%))" }}
-            animate={{ width: `${Math.min(100, (charIndex / analysisText.length) * 100)}%` }}
+            animate={{ width: `${progress}%` }}
+            transition={{ duration: 0.2 }}
           />
         </div>
       </div>

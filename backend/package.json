@@ -1,0 +1,33 @@
+{
+  "name": "arc-reactor-backend",
+  "version": "1.0.0",
+  "description": "Voice-first developer AI backend with Vapi + Qdrant",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js",
+    "index": "node indexer.js"
+  },
+  "keywords": [
+    "voice",
+    "ai",
+    "developer",
+    "vapi",
+    "qdrant"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "groq-sdk": "^0.5.0",
+    "chokidar": "^3.6.0",
+    "dotenv": "^16.4.5",
+    "express": "^4.18.2",
+    "express-ws": "^5.0.2",
+    "uuid": "^9.0.1",
+    "axios": "^1.6.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.2"
+  }
+}

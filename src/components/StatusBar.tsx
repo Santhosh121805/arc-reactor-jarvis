@@ -1,6 +1,12 @@
 import { motion } from "framer-motion";
+import { useSession } from "@/hooks/useSession";
 
 const StatusBar = () => {
+  const { isConnected, sessionId } = useSession();
+
+  const connectionStatus = isConnected ? "CONNECTED" : "OFFLINE";
+  const connectionColor = isConnected ? "primary" : "red-500";
+
   return (
     <motion.div
       className="flex items-center justify-between w-full px-6"
@@ -11,8 +17,12 @@ const StatusBar = () => {
       {/* Title */}
       <div className="flex items-center gap-3">
         <motion.div
-          className="w-2 h-2 rounded-full bg-primary"
-          animate={{ boxShadow: ['0 0 8px hsl(186 100% 50% / 0.5)', '0 0 20px hsl(186 100% 50% / 0.8)', '0 0 8px hsl(186 100% 50% / 0.5)'] }}
+          className={`w-2 h-2 rounded-full ${isConnected ? 'bg-primary' : 'bg-red-500'}`}
+          animate={{
+            boxShadow: isConnected
+              ? ['0 0 8px hsl(186 100% 50% / 0.5)', '0 0 20px hsl(186 100% 50% / 0.8)', '0 0 8px hsl(186 100% 50% / 0.5)']
+              : ['0 0 8px hsl(0 100% 50% / 0.5)', '0 0 20px hsl(0 100% 50% / 0.8)', '0 0 8px hsl(0 100% 50% / 0.5)'],
+          }}
           transition={{ duration: 2, repeat: Infinity }}
         />
         <span className="font-display text-lg tracking-[0.4em] text-primary text-glow-cyan">
@@ -25,32 +35,40 @@ const StatusBar = () => {
 
       {/* Status indicators */}
       <div className="flex items-center gap-4">
-        {[
-          { label: "NEURAL LINK", status: "ACTIVE", color: "primary" },
-          { label: "SCAN", status: "IDLE", color: "muted-foreground" },
-          { label: "MEMORY", status: "94.2%", color: "primary" },
-        ].map((item) => (
-          <div key={item.label} className="flex items-center gap-1.5">
-            <div className={`w-1 h-1 rounded-full bg-${item.color}`} />
-            <span className="text-xs font-mono-jarvis text-muted-foreground">{item.label}</span>
-            <span className={`text-xs font-mono-jarvis text-${item.color}`}>{item.status}</span>
-          </div>
-        ))}
+        <div className="flex items-center gap-1.5">
+          <motion.div
+            className={`w-1 h-1 rounded-full ${isConnected ? 'bg-primary' : 'bg-red-500'}`}
+            animate={{ opacity: isConnected ? 1 : [0.3, 1] }}
+            transition={{ duration: 0.8, repeat: Infinity }}
+          />
+          <span className="text-xs font-mono-jarvis text-muted-foreground">BACKEND</span>
+          <span className={`text-xs font-mono-jarvis ${isConnected ? 'text-primary' : 'text-red-500'}`}>
+            {connectionStatus}
+          </span>
+        </div>
+
+        <div className="flex items-center gap-1.5">
+          <div className={`w-1 h-1 rounded-full ${sessionId ? 'bg-primary' : 'bg-muted-foreground'}`} />
+          <span className="text-xs font-mono-jarvis text-muted-foreground">SESSION</span>
+          <span className={`text-xs font-mono-jarvis ${sessionId ? 'text-primary' : 'text-muted-foreground'}`}>
+            {sessionId ? 'ACTIVE' : 'IDLE'}
+          </span>
+        </div>
 
         <motion.div
           className="flex items-center gap-1"
-          animate={{ opacity: [0.5, 1, 0.5] }}
+          animate={{ opacity: isConnected ? [0.5, 1, 0.5] : 0.3 }}
           transition={{ duration: 2, repeat: Infinity }}
         >
           <span className="text-xs font-mono-jarvis text-secondary">
-            Scanning Codebase...
+            {isConnected ? 'Listening...' : 'Offline'}
           </span>
           <motion.div
             className="w-12 h-[2px] bg-muted rounded-full overflow-hidden"
           >
             <motion.div
               className="h-full bg-secondary rounded-full"
-              animate={{ x: ['-100%', '100%'] }}
+              animate={{ x: isConnected ? ['-100%', '100%'] : 0 }}
               transition={{ duration: 1.5, repeat: Infinity }}
               style={{ width: '50%' }}
             />
